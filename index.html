@@ -1513,7 +1513,7 @@ setInterval(()=>{const f=Math.floor(Date.now()/130)%3;document.querySelectorAll(
  let pzS=false;b.onclick=()=>{if(!m.classList.contains('hide')){m.classList.add('hide');if(pzS&&run)pz=false;pzS=false;return}draw();if(run&&!pz){pz=true;pzS=true}m.classList.remove('hide')}})();
 
 (()=>{const c=document.createElement('div');c.id='consent';c.className='ov';
- c.innerHTML='<div class="panel cons"><div class="ribbon">ข้อตกลงการใช้ข้อมูล</div><p>ก่อนเล่น กรุณาอ่านและกดตกลงเพื่อยอมรับ</p><ul><li>ชื่อที่คุณตั้งในเกม ข้อความแชท และการเคลื่อนที่ในห้อง จะถูกส่งผ่านเซิร์ฟเวอร์ให้เพื่อนในห้องเดียวกันเห็น</li><li>ถ้าเปิดไมค์ เสียงของคุณจะถูกส่งให้เพื่อนในห้องฟังแบบสด ระบบไม่บันทึกเสียง</li><li>รูปโคมลอย รูปกระทง และรูปที่คุณอัพโหลดหรือวาดเพื่อส่งประกวด จะถูกเก็บบนเซิร์ฟเวอร์ และให้ผู้เล่นคนอื่นเห็นและโหวตได้ โคมลอย กระทง และรูปประกวดจะถูกลบอัตโนมัติหลังครบ 3 วัน คำอธิษฐานในกระทงเจ้าของเลือกได้ว่าจะให้คนอื่นเห็นหรือไม่ ผู้เล่นลบได้เฉพาะของที่ตนเองส่ง รูปและคำอธิษฐานต้องไม่ผิดกฎ (ไม่โป๊ ไม่รุนแรง ไม่หยาบคาย ไม่โฆษณา ไม่ละเมิดผู้อื่น) ระบบตรวจเบื้องต้นให้ ผู้เล่นรายงานได้ และผู้ดูแลระบบลบรายการที่ผิดกฎได้ทุกชิ้น</li><li>คุณอนุญาตให้เกมนำรูปที่ส่งเข้าประกวดไปแสดงในเกมตามที่กล่าวมา กรุณาอัพเฉพาะรูปที่คุณมีสิทธิ์ใช้ และไม่ใช่รูปของผู้อื่นที่ไม่ยินยอม</li><li>ความคืบหน้าของเกมจะบันทึกไว้ในเครื่องของคุณ</li></ul><button id="consok" class="big" style="font-size:22px;padding:8px 44px;align-self:center">ตกลง</button></div>';
+ c.innerHTML='<div class="panel cons"><div class="ribbon">ข้อตกลงการใช้ข้อมูล</div><p>ก่อนเล่น กรุณาอ่านและกดตกลงเพื่อยอมรับ</p><ul><li>ชื่อที่คุณตั้งในเกม ข้อความแชท และการเคลื่อนที่ในห้อง จะถูกส่งผ่านเซิร์ฟเวอร์ให้เพื่อนในห้องเดียวกันเห็น</li><li>ถ้าเปิดไมค์ เสียงของคุณจะถูกส่งให้เพื่อนในห้องฟังแบบสด ระบบไม่บันทึกเสียง</li><li>รูปโคมลอย รูปกระทง และรูปที่คุณอัพโหลดหรือวาดเพื่อส่งประกวด จะถูกเก็บบนเซิร์ฟเวอร์ และให้ผู้เล่นคนอื่นเห็นและโหวตได้ โคมลอย กระทง และรูปประกวดจะถูกลบอัตโนมัติหลังครบ 3 วัน คำอธิษฐานในกระทงเจ้าของเลือกได้ว่าจะให้คนอื่นเห็นหรือไม่ ผู้เล่นลบได้เฉพาะของที่ตนเองส่ง รูปและคำอธิษฐานต้องไม่ผิดกฎ (ไม่โป๊ ไม่รุนแรง ไม่หยาบคาย ไม่โฆษณา ไม่ละเมิดผู้อื่น) ผู้เล่นรายงานได้ และผู้ดูแลระบบลบรายการที่ผิดกฎได้ทุกชิ้น</li><li>คุณอนุญาตให้เกมนำรูปที่ส่งเข้าประกวดไปแสดงในเกมตามที่กล่าวมา กรุณาอัพเฉพาะรูปที่คุณมีสิทธิ์ใช้ และไม่ใช่รูปของผู้อื่นที่ไม่ยินยอม</li><li>ความคืบหน้าของเกมจะบันทึกไว้ในเครื่องของคุณ</li></ul><button id="consok" class="big" style="font-size:22px;padding:8px 44px;align-self:center">ตกลง</button></div>';
  $('game').appendChild(c);
  $('consok').onclick=()=>{c.classList.add('hide')}})();
 function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('game').style.transform='translate(-50%,-50%) scale('+s+')';
@@ -1595,16 +1595,19 @@ const fbu=p=>FB+'/kr/'+p+'.json';
 const ft=(u,o)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);return fetch(u,Object.assign({signal:c.signal},o)).finally(()=>clearTimeout(t))};
 const fbPut=(p,v)=>ft(fbu(p),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)}).then(r=>{if(!r.ok)throw 0;return r});
 const fbDel=p=>ft(fbu(p),{method:'DELETE'}).catch(()=>{});
+const fbDelS=p=>ft(fbu(p),{method:'DELETE'}).then(r=>{if(!r.ok)throw 0;return r}),HEAL={};
+/* แอดมินลบ: เขียน tombstone ทับข้อมูลรายการ แล้วลบไฟล์รูปออกจากเซิร์ฟเวอร์จริง (ล้มเหลวจะโยน error เพื่อให้ลองใหม่) */
+async function fbKill(tid){const id=fbk(tid),m=await fbGet('m/'+id);if(m&&typeof m=='object'&&!m.del&&m.type&&m.owner)await fbPut('m/'+id,{id:m.id||tid,type:m.type,name:'',owner:m.owner,u:Math.max(Date.now(),(+m.u||0)+1),del:true});await fbDelS('i/'+id)}
 const fbGet=p=>ft(fbu(p)).then(r=>{if(!r.ok)throw 0;return r.json()});
 const fbMeta=r=>{const o=Object.assign({},r);delete o.img;return o};
 async function fbPush(rec){try{
  if(rec.kind=='e'){const id=fbk(rec.id);
-  if(rec.del){await fbPut('m/'+id,Object.assign(fbMeta(rec),{del:true}));fbDel('i/'+id)}
+  if(rec.del){await fbPut('m/'+id,Object.assign(fbMeta(rec),{del:true}));await fbDelS('i/'+id)}
   else{await fbPut('i/'+id,rec.img);await fbPut('m/'+id,fbMeta(rec))}
   srvSeen[rec.id]=rec.u}
  else if(rec.kind=='v'){await fbPut('v/'+fbk(rec.k),rec);srvSeen['v:'+rec.k]=rec.t}
  else if(rec.kind=='r'){await fbPut('r/'+fbk(rec.k),rec);srvSeen['r:'+rec.k]=rec.t}
- else if(rec.kind=='a'){await fbPut('a/'+fbk(rec.id),rec);srvSeen['a:'+rec.id]=rec.t}
+ else if(rec.kind=='a'){await fbPut('a/'+fbk(rec.id),rec);if(rec.act=='del')await fbKill(rec.tid);srvSeen['a:'+rec.id]=rec.t}
 }catch(e){}}
 async function fbPull(){
  const g=p=>fbGet(p).catch(()=>undefined);
@@ -1616,11 +1619,12 @@ async function fbPull(){
   if((EXPT[r.type]&&now-r.u>EXP+36e5)||(r.del&&now-r.u>EXP)){const kk=encodeURIComponent(key);fbDel('m/'+kk);fbDel('i/'+kk);continue}
   const old=EV.E.get(r.id);if(old&&old.u>=r.u)continue;
   if(r.del){if(evPut(Object.assign({},r,{img:''})))ch=1;continue}
-  if(!live(r))continue;
+  if(!live(r)||adm(r.id,'del'))continue;
   need.push([key,r])}
  for(const [key,r] of need.slice(0,12)){try{const img=await fbGet('i/'+encodeURIComponent(key));if(typeof img=='string'&&evPut(Object.assign({},r,{img})))ch=1}catch(e){}}
  for(const [obj,kind,sk,kf] of [[v,'v','v:','k'],[rr,'r','r:','k'],[aa,'a','a:','id']])
   for(const key in (obj||{})){const r=obj[key];if(r&&typeof r=='object'){r.kind=kind;srvSeen[sk+r[kf]]=Math.max(srvSeen[sk+r[kf]]||0,r.t||0);if(evPut(r))ch=1}}
+ if(isAdm())for(const key in (aa||{})){const r=aa[key];if(r&&r.act=='del'&&typeof r.tid=='string'&&!HEAL[r.id]&&now-r.t<EXP){HEAL[r.id]=1;fbKill(r.tid).catch(()=>{delete HEAL[r.id]})}}
  if(ch)evChanged();return !!ch}
 function srvPush(rec){rec=strip(rec);if(FB){fbPush(rec);return}if(!API)return;try{fetch(API+'/api/'+({e:'events',v:'votes',r:'reports',a:'admin'}[rec.kind]),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).catch(()=>{})}catch(e){}}
 let srvBusy=false,srvQuiet=0;
@@ -1774,7 +1778,7 @@ function drawScreen(type){
    if(k=='xf'){if(fo)setTool('xf');else xfStart('layer');return}
    if(fo&&k=='pan'){setTool('pan');return}
    if(fo)xfCommit();stamp=null;setTool(k)};
-  $('fim').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;if(!/^image\//.test(f.type))return msg('เลือกไฟล์รูปภาพเท่านั้น',1);const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);const sr=skinRatio(i);if(sr>=SK_BLOCK)return msg('รูปนี้อาจผิดกฎ (มีผิวหนังเปลือยมาก) แนบไม่ได้',1);if(sr>=SK_FLAG)stFlag=1;stUsed=1;xfStart('stamp',i)};i.onerror=()=>{URL.revokeObjectURL(u);msg('เปิดรูปนี้ไม่ได้ ลองรูปอื่น',1)};i.src=u};
+  $('fim').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;if(!/^image\//.test(f.type))return msg('เลือกไฟล์รูปภาพเท่านั้น',1);const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);stUsed=1;xfStart('stamp',i)};i.onerror=()=>{URL.revokeObjectURL(u);msg('เปิดรูปนี้ไม่ได้ ลองรูปอื่น',1)};i.src=u};
   /* undo / clear */
   $('tu').onclick=()=>{if(fo){xfCancel();return}const h=hist.pop();if(!h)return;
    if(h.k=='px'){const L=layers.find(x=>x.id==h.id);if(L){L.ctx.putImageData(h.data,0,0);thumbs()}}
@@ -1971,7 +1975,7 @@ function drawScreen(type){
    if(!hasInk())return msg('วาดลงไปก่อนนะ แล้วค่อยกดส่ง',1);
    const nm=$('en').value.trim().slice(0,12)||'เป็ดน้อย';if(badText(nm))return msg('ชื่อมีคำไม่เหมาะสม กรุณาเปลี่ยนชื่อ',1);if(stUsed&&!$('rulok').checked)return msg('ติ๊กยืนยันว่ารูปที่แนบไม่ผิดกฎก่อนส่ง',1);LS.set('kr_evname',nm);
    const img=toImg(trim(comp(),isL?260:300));
-   if(stUsed){const eb=$('esend');eb.disabled=true;for(let k=5;k>0;k--){msg('กำลังตรวจสอบรูปที่แนบ... '+k+' วินาที');await new Promise(r=>setTimeout(r,1000));if(!eb.isConnected)return}msg('');eb.disabled=false}
+   
    let wish=$('wish').value.trim().slice(0,100),wp=$('wpub').checked,wh=false;if(wish&&badText(wish)){wish='';wh=true;toast('คำอธิษฐานมีข้อความไม่เหมาะสม ระบบจะซ่อนคำอธิษฐานนี้',1)}
    provPick(type,prov=>{
     const now=Date.now(),mine=ents(type).filter(e=>e.owner==PID).sort((a,c)=>a.u-c.u);
@@ -2010,11 +2014,11 @@ function photoScreen(type){
    if(f.size>119000){e.target.value='';return msg('ไฟล์ GIF ใหญ่เกินไป (ไม่เกินประมาณ 115 KB) ลองไฟล์ที่เล็กกว่านี้',1)}
    const fr=new FileReader();fr.onerror=()=>msg('เปิดรูปนี้ไม่ได้ ลองรูปอื่น',1);
    fr.onload=()=>{const du=String(fr.result||'');if(!/^data:image\/gif;base64,/.test(du)||du.length>=160000){e.target.value='';return msg('ไฟล์ GIF ใหญ่เกินไป (ไม่เกินประมาณ 115 KB) ลองไฟล์ที่เล็กกว่านี้',1)}
-    const gi=new Image();gi.onload=()=>{if(skinRatio(gi)>=SK_BLOCK){e.target.value='';return msg('รูปนี้อาจผิดกฎ (มีผิวหนังเปลือยมาก) ส่งประกวดไม่ได้',1)}
+    const gi=new Image();gi.onload=()=>{
      im=gi;gif=du;zoom=1;ox=oy=0;dn=null;$('zm').value=1;gifUI(true);paint();msg('GIF พร้อมส่ง ภาพจะขยับและพื้นหลังโปร่งใส')};
     gi.onerror=()=>msg('เปิดรูปนี้ไม่ได้ ลองรูปอื่น',1);gi.src=du};
    fr.readAsDataURL(f);return}
-  const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);if(skinRatio(i)>=SK_BLOCK){e.target.value='';return msg('รูปนี้อาจผิดกฎ (มีผิวหนังเปลือยมาก) ส่งประกวดไม่ได้',1)}im=i;gif=null;gifUI(false);zoom=1;ox=oy=0;$('zm').value=1;paint();msg('')};i.onerror=()=>{URL.revokeObjectURL(u);msg('เปิดรูปนี้ไม่ได้ ลองรูปอื่น',1)};i.src=u};
+  const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);im=i;gif=null;gifUI(false);zoom=1;ox=oy=0;$('zm').value=1;paint();msg('')};i.onerror=()=>{URL.revokeObjectURL(u);msg('เปิดรูปนี้ไม่ได้ ลองรูปอื่น',1)};i.src=u};
  $('zm').oninput=e=>{zoom=+e.target.value;paint()};
  const sc=()=>{const r=c.getBoundingClientRect();return PW/r.width};
  c.onpointerdown=e=>{if(!im||gif)return;try{c.setPointerCapture(e.pointerId)}catch(z){}dn={x:e.clientX,y:e.clientY,ox,oy,k:sc()}};
@@ -2026,11 +2030,11 @@ function photoScreen(type){
   const n=$('en').value.trim().slice(0,12);if(!n)return msg('ใส่ชื่อผู้ประกวดก่อนนะ',1);if(badText(n))return msg('ชื่อมีคำไม่เหมาะสม กรุณาเปลี่ยนชื่อ',1);if(!$('rulok').checked)return msg('ติ๊กยืนยันว่ารูปไม่ผิดกฎก่อนส่ง',1);LS.set('kr_evname',n);
   const o=document.createElement('canvas');o.width=240;o.height=320;o.getContext('2d').drawImage(c,0,0,240,320);
   let img=gif||o.toDataURL('image/jpeg',.82);if(!gif&&img.length>110000)img=o.toDataURL('image/jpeg',.6);
-   const sr2=skinRatio(gif?im:o);if(sr2>=SK_BLOCK)return msg('ระบบตรวจพบว่ารูปอาจผิดกฎ (มีผิวหนังเปลือยมาก) ส่งไม่ได้',1);
-  const eb=$('esend');eb.disabled=true;for(let k=5;k>0;k--){msg('กำลังตรวจสอบรูป... '+k+' วินาที');await new Promise(r=>setTimeout(r,1000));if(!eb.isConnected)return}msg('');eb.disabled=false;
+   
+  const eb=$('esend');eb.disabled=true;
   const now=Date.now();for(const e of ents(type).filter(e=>e.owner==PID)){const tb={kind:'e',id:e.id,type,name:'',img:'',u:now,owner:PID,del:true};evPut(tb);evShare(tb)}
   const rec={kind:'e',id:PID+'-'+now.toString(36),type,name:n,img,u:now+1,owner:PID,rv:0};
-  if(!evPut(rec))return msg('ส่งไม่สำเร็จ ลองใหม่อีกครั้ง',1);evShare(rec);sfx('ding');
+  if(!evPut(rec)){eb.disabled=false;return msg('ส่งไม่สำเร็จ ลองใหม่อีกครั้ง',1)}evShare(rec);sfx('ding');
   $('side').innerHTML='<img class="lg" src="'+A.nop+'" alt=""><div class="evmsg">ส่งรูปประกวด'+nm+'เรียบร้อยแล้ว'+(NET.on?'<br>เพื่อนในห้องจะเห็นด้วย':'')+'</div><button class="big" id="sg" style="font-size:22px">ไปโหวต</button><button class="ghost" id="ssv">บันทึกรูป</button><button class="ghost" id="hb">กลับ</button>';
   $('sg').onclick=()=>galRender(type);$('ssv').onclick=()=>saveLatest(type);$('hb').onclick=contestMenu}}
 
@@ -2680,12 +2684,12 @@ function wishInfo(e){
 function wishShow(e){const w=wishInfo(e);return w&&!w.hid&&w.t?w.t:''}
 
 /* ---- admin actions (signed with ECDSA key; peers verify with the public key) ---- */
-function applyA(r){const o=EV.A.get(r.id);if(o&&o.t>=r.t)return false;const n={kind:'a',id:r.id,tid:r.tid,type:r.type||'',act:r.act,t:r.t,sig:r.sig};EV.A.set(n.id,n);idbPut('a',n);return true}
+function applyA(r){const o=EV.A.get(r.id);if(o&&o.t>=r.t)return false;const n={kind:'a',id:r.id,tid:r.tid,type:r.type||'',act:r.act,t:r.t,sig:r.sig};EV.A.set(n.id,n);idbPut('a',n);if(n.act=='del'){const en=EV.E.get(n.tid);if(en&&!en.del){const tb=Object.assign({},en,{img:'',wish:'',name:'',del:true,u:Math.max(Date.now(),en.u+1)});EV.E.set(tb.id,tb);idbPut('e',tb)}}return true}
 async function admVerify(r){for(const pk of KRA.pubs){try{const s=crypto.subtle,k=await s.importKey('jwk',pk,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);if(await s.verify({name:'ECDSA',hash:'SHA-256'},k,b64d(r.sig),new TextEncoder().encode(r.act+'|'+r.tid+'|'+r.t)))return true}catch(e){}}return false}
 async function adminAct(act,tid,type){
   try{const jw=JSON.parse(KRA.akey),s=crypto.subtle,k=await s.importKey('jwk',jw,{name:'ECDSA',namedCurve:'P-256'},false,['sign']),t=Date.now(),
    sig=await s.sign({name:'ECDSA',hash:'SHA-256'},k,new TextEncoder().encode(act+'|'+tid+'|'+t)),rec={kind:'a',id:act+'|'+tid,tid,type:type||'',act,t,sig:b64e(new Uint8Array(sig))};
-   applyA(rec);evShare(rec);if(act=='del'){const en=EV.E.get(tid);if(en&&!en.del){const tb={kind:'e',id:tid,type:en.type,name:'',img:'',u:Math.max(Date.now(),en.u+1),owner:en.owner,del:true};evPut(tb);evShare(tb)}}return true}catch(e){toast('ทำรายการไม่สำเร็จ (ต้องเปิดผ่าน https)',1);return false}}
+   const en0=EV.E.get(tid);applyA(rec);evShare(rec);if(act=='del'&&en0&&!en0.del){const tb=EV.E.get(tid);if(tb&&tb.del)evShare({kind:'e',id:tb.id,type:tb.type,name:'',img:'',u:tb.u,owner:tb.owner,del:true})}return true}catch(e){toast('ทำรายการไม่สำเร็จ (ต้องเปิดผ่าน https)',1);return false}}
 
 /* ---- report dialog ---- */
 function reportDlg(e){
